@@ -150,6 +150,8 @@ app.post('/profile-report', requireFirebaseUser, profileReportHandler);
 app.get('/v1/me', requireApiKey, getMeHandler);
 app.get('/v1/entries', requireApiKey, getEntriesHandler);
 
-app.listen(env.port, () => {
-  console.log(`[cronwatch-server] listening on :${env.port}`);
+// Loopback by default: nginx is the only public listener. Set HOST=0.0.0.0 only for a container.
+const host = process.env.HOST ?? '127.0.0.1';
+app.listen(env.port, host, () => {
+  console.log(`[cronwatch-server] listening on ${host}:${env.port}`);
 });
